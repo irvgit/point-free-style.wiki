@@ -309,7 +309,7 @@ TODO
 ### 31) pfs::invoke_n
 TODO
 
-All facilities (Combinators, modifiers, and executors) are:
+All facilities (combinators, modifiers, and executors):
 - Are trivially copyable, that is, if all of their elements are trivially copyable.
 - Are noexcept, that is, if all operations on their elements’ are `noexcept`.
 - Preserve value categories, that is, all arguments are forwarded, and all elements are forwarded like the enclosing abstraction object.
