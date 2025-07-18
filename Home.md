@@ -307,3 +307,16 @@ TODO
 
 ### 31) pfs::invoke_n
 TODO
+
+All facilities (Combinators, modifiers, and executors) are:
+- Are trivially copyable, that is, if all of their elements are trivially copyable.
+- Are noexcept, that is, if all operations on their elements’ are `noexcept`.
+- Preserve value categories, that is, all arguments are forwarded, and all elements are forwarded like the enclosing abstraction object.
+- Are designed to behave semantically identical to their underlying elements.
+- Store their elements by value, however If an element is of type std::reference_wrapper<T>, the stored argument is passed by reference into the invoked function object.
+- Are semiregular, structural, and aggregate, though must only be constructed through their adaptors.
+- Implement the tuple-like protocol, therefore are structured bindable.
+
+## More
+Combinators do not deprecate existing functional features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
+
