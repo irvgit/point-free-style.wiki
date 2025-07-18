@@ -62,7 +62,7 @@ std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or 
 
 
 ### Example 3:
-Code is made simple.
+Code is simplified.
 - Problem:
 ```cpp
 std::ranges::sort(range, [](auto&&... ab) {
