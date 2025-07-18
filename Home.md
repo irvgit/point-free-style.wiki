@@ -315,7 +315,7 @@ All facilities (Combinators, modifiers, and executors) are:
 - Are designed to behave semantically identical to their underlying elements.
 - Store their elements by value, however If an element is of type std::reference_wrapper<T>, the stored argument is passed by reference into the invoked function object.
 - Are semiregular, structural, and aggregate, though must only be constructed through their adaptors.
-- Implement the tuple-like protocol, therefore are structured bindable.
+- Are tuple-like; implement the tuple protocol, therefore are structured bindable.
 
 ## More
 Combinators do not deprecate existing functional features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
