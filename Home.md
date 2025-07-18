@@ -68,9 +68,10 @@ Code is simplified.
 std::ranges::sort(range, [](auto&&... ab) {
 	return (... < (is_divisble_by_3(ab) ? 0 : is_even(ab) ? 1 : is_over_100(ab) ? 2 : 3));
 });
+```
 - Solution:
 ```cpp
-std::ranges::sort(pfs::priority| is_divisble_by_3 | is_over_100 | is_divisible_by_3 | pfs::less);
+std::ranges::sort(pfs::priority | is_divisble_by_3 | is_over_100 | is_divisible_by_3 | pfs::less);
 ```
 
 ### Example 4:
