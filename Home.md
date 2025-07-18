@@ -42,7 +42,7 @@ Logic can be dramatically simplified.
                 (is_over_100(c) && is_divisible_by_3(c)) ||
                 c == value || c == other_value;
         };
-        return impl(a) || impl;
+        return impl(a) || impl(b)
     };
 ```
 - Problem v2: (A proficient C++ programmer may simplify to)
