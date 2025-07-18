@@ -36,7 +36,7 @@ Logic can be dramatically simplified.
 
 - Problem v1: (A non-proficient C++ programmer may write)
 ```cpp
-std::ranges::find(range,
+std::ranges::adjacent_find(range,
     [] (auto&& a, auto&& b) {
         auto impl = [] (auto&& c) {
             return
@@ -49,13 +49,13 @@ std::ranges::find(range,
 ```
 - Problem v2: (A proficient C++ programmer may simplify to)
 ```cpp
-std::ranges::find_if(range, [] (auto&&... ab) {
+std::ranges::adjacent_find(range, [] (auto&&... ab) {
 	return (... || ((is_over_100(ab) && is_divisible_by_3(ab)) || (ab == value || ab == other_value)));
 };
 ```
 - Solution: (any programmer may write)
 ```cpp
-std::ranges::find_if(range, pfs::all | is_over_100 | is_divisible_by_3 or pfs::any | value | other_value);
+std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or pfs::any | value | other_value);
 ```
 
 **note: for the remaining examples, non-profficient approaches will not be shown**
@@ -77,7 +77,7 @@ std::ranges::sort(pfs::priority| is_divisble_by_3 | is_over_100 | is_divisible_b
 Projections are made more versatile.
 - Problem:
 ```cpp
-std::ranges::find(
+std::ranges::find_if(
 	range,
 	[](auto&& first_char) { return  first_char == ‘a’ || first_char == ‘b’; },
 	[](auto&& usr) { return usr.get_info().name.front(); }
