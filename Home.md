@@ -6,7 +6,7 @@ Welcome to the point-free-style wiki!
 This library proposes a design for a standard C++ model for combinators; a mechanism for building new callables through application and composition without introducing closures, allowing for tacit/point-free-style programming.
 
 ## 1.1 Motivation
-C++ is becoming an increasingly composable language, with `std::views` for ranges, `std::exec` for parallel programming, however is severely lacking composable fundamental mechanisms for idiomatically combining and morphing callable/comparable operation logic in an elegant and point-free manner.
+C++ is becoming an increasingly composable language, with `std::views` for ranges, `std::execution` for parallel programming, however is severely lacking composable fundamental mechanisms for idiomatically combining and morphing callable/comparable operation logic in an elegant and point-free manner.
 
 While the C++ standard library has some primitives (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`) which work for their use case, that use case is severely limited, and the language is desperately needing a generalized, homogeneous, non-ad-hoc solution.
 
