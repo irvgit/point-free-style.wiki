@@ -162,7 +162,7 @@ are well-formed, the invocation operation is chosen over the comparison operatio
 Identical to `pfs::all`, substituting `operator&&` with `operator||`.
 
 ### 3) pfs::none
-Identical to `pfs::all`, except the result is negated.
+Identical to `pfs::any`, except the result is negated.
 
 ### 4) pfs::negate
 Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the negated result of invoking or comparing the element with the arguments, by applying operator!, that is, the result of evaluation of the chain expression:
@@ -184,7 +184,7 @@ The argument count must match the element count [FIXME: don’t require this, an
 Identical to `pfs::piecewise_any`, substituting `operator&&` with `operator||`. 
 
 ### 7) pfs::piecewise_none
-Identical to `pfs::piecewise_none`, except the result is negated.
+Identical to `pfs::piecewise_any`, except the result is negated.
 
 ### 8) pfs::compose
 P3roduces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the composition of said elements, passing all arguments to the first invocation, that is, the result of evaluation of the chain expression:
