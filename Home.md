@@ -34,8 +34,9 @@ std::ranges::find(range, pfs::any | is_even | 5);
 ### Example 2:
 Logic can be dramatically simplified.
 
-- Problem v1:(A non-proficient C++ programmer may write)
+- Problem v1: (A non-proficient C++ programmer may write)
 ```cpp
+std::ranges::find(range,
     [] (auto&& a, auto&& b) {
         auto impl = [] (auto&& c) {
             return
@@ -44,6 +45,7 @@ Logic can be dramatically simplified.
         };
         return impl(a) || impl(b)
     };
+);
 ```
 - Problem v2: (A proficient C++ programmer may simplify to)
 ```cpp
