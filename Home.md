@@ -145,7 +145,7 @@ Produces a forwarding call wrapper combinator object with the given elements tha
 
 *Let `n` be the element count, and `e_i` be the ith element in the combinator, and `args` be the invocation arguments passed, and `op` be an invocation or comparison operation*
 ```
-op(e_1, args...) && op(e_n2, args...) && … && op(e_n, args...)
+op(e_1, args...) && op(e_n2, args...) && ... && op(e_n, args...)
 ```
 The operations are performed on elements from left-to-right.
 If an element is both invocable and comparable with the arguments, that is, if both expressions:
@@ -158,7 +158,7 @@ and
 
 *Let `n` be the element count, and `e` be an element in the combinator, and `a_i` be the ith invocation argument passed*
 ```
-e == a_1 && e == a_2 && … && e == a_n
+e == a_1 && e == a_2 && ... && e == a_n
 ```
 are well-formed, the invocation operation is chosen over the comparison operation.
 
@@ -180,7 +180,7 @@ Identical to `pfs::all`, except that arguments are applied piecewise, that is, t
 
 *Let `n` be the element count, and `e_i` be the ith element in the combinator, and `a_i` be the nth invocation argument passed, and `op` be an invocation or comparison operation*
 ```
-op(e_1, a_1) && op(e_n2, a_2) && … && op(e_n, a_n)
+op(e_1, a_1) && op(e_n2, a_2) && ... && op(e_n, a_n)
 ```
 The argument count must match the element count [FIXME: don’t require this, and allow arguments to piecewise into chunks of N, e.g op(e_1, a_1, a...n && ...
 
@@ -212,7 +212,7 @@ Produces a forwarding call wrapper combinator object with the given elements tha
 
 *Let `n` be the element count, and `e_i` be the ith element in the combinator, and `args` be the invocation arguments passed, and `op` be `std::invoke`*
 ```
-op(e_n, op(e_n-1, …op(e_1, args…)))
+op(e_n, op(e_n-1, ... op(e_1, args...)))
 ```
 Elements are invoked in the order they are given, passing the result of each as the input to the next.
 
@@ -221,7 +221,7 @@ Produces a forwarding call wrapper combinator object with the given elements tha
 
 *Let `n` be the element count, and `e_i` be the nth element in the combinator, and `a_i` be the nth invocation argument passed*, and `op` be `std::invoke`*
 ```
-op(e_n, a_n, op(e_n-1, , a_n-1 … op(e_1, a_1)))
+op(e_n, a_n, op(e_n-1, , a_n-1 ... op(e_1, a_1)))
 ```
 Elements are invoked in the order they are given, passing the result of each as the input to the next.
 The argument count must not be greater than (I.e  less than or equal to) the element count.
@@ -232,7 +232,7 @@ Identical to `pfs::compose_on_first`, except from the arguments being passed as 
 
 *Let `n` be the element count, and `e_i` be the nth element in the combinator, and `a_i` be the nth invocation argument passed*, and `op` be `std::invoke`*
 ```
-op(e_n, op(e_n-1, … op(e_1, a_1), a_n-1), a_n)
+op(e_n, op(e_n-1, ... op(e_1, a_1), a_n-1), a_n)
 ```
 
 ### 14) pfs::fork
@@ -246,7 +246,7 @@ or
 
 *Let `e` be an element in the combinator, and `a_n` be the nth invocation argument passed*
 ```
-e == a_1 && e == a_2 && … && e == a_n
+e == a_1 && e == a_2 && ... && e == a_n
 ```
 is well-formed.
 
@@ -255,7 +255,7 @@ Produces a forwarding call wrapper combinator object with the given elements tha
 
 *Let `e` be an element in the combinator, and `args` be the invocation arguments passed, and `i` be the internal counter, and n be the element count*
 ```
-std::invoke(e_i, args…), I == n ? I = 0 : ++i;
+std::invoke(e_i, args...), I == n ? I = 0 : ++i;
 ```
 
 ### 16) pfs::overload
@@ -280,7 +280,7 @@ and
 
 *Let `e` be an element in the combinator, and `a_n` be the nth invocation argument passed*
 ```
-e == a_1 && e == a_2 && … && e == a_n
+e == a_1 && e == a_2 && ... && e == a_n
 ```
 are well-formed, the invocation operation is chosen over the comparison operation.
 
@@ -341,7 +341,7 @@ All facilities (combinators, modifiers, and executors):
 ___
 Combinators do not deprecate existing like-wise features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
 ___
-A combinator may be created via it's adaptor object either via `operator()` or `operator|`
+A combinator may be created via its adaptor object either via `operator()` or `operator|`
 ```cpp
 pfs::all(e_1, e_2, ... e_n)
 ```
