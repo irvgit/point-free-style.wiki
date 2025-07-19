@@ -309,6 +309,7 @@ TODO
 ### 31) pfs::invoke_n
 TODO
 
+## More
 All facilities (combinators, modifiers, and executors):
 - Are trivially copyable, that is, if all of their elements are trivially copyable.
 - Are noexcept, that is, if all operations on their elements’ are `noexcept`.
@@ -317,10 +318,9 @@ All facilities (combinators, modifiers, and executors):
 - Store their elements by value, however If an element is of type std::reference_wrapper<T>, the stored argument is passed by reference into the invoked function object.
 - Are semiregular, structural, and aggregate, though must only be constructed through their adaptors.
 - Are tuple-like; implement the tuple protocol, therefore are structured bindable.
-
-## More
-Combinators do not deprecate existing functional features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
-
+___
+Combinators do not deprecate existing like-wise features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
+___
 A combinator may be created via it's adaptor object either via `operator()` or `operator|`
 ```cpp
 pfs::all(e_1, e_2, ... e_n)
