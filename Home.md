@@ -188,7 +188,7 @@ Identical to `pfs::piecewise_any`, substituting `operator&&` with `operator||`.
 Identical to `pfs::piecewise_any`, except the result is negated.
 
 ### 8) pfs::compose
-P3roduces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the composition of said elements, passing all arguments to the first invocation, that is, the result of evaluation of the chain expression:
+Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the composition of said elements, passing all arguments to the first invocation, that is, the result of evaluation of the chain expression:
 
 *Let `n` be the element count, and `e_i` be the ith element in the combinator, and `args` be the invocation arguments passed, and `op` be `std::invoke`*
 ```
