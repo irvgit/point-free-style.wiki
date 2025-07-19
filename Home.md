@@ -104,37 +104,40 @@ std::ranges::find_if(
 5) pfs::piecewise_all
 6) pfs::piecewise_any
 7) pfs::piecewise_none
+8) pfs::cartesian_all
+9) pfs::cartesian_any
+10) pfs::cartesian_none
 - Composition
-8) pfs::compose
-9) pfs::compose_on_first //TODO
-10) pfs::compose_on_second //TODO
+11) pfs::compose
+12) pfs::compose_on_first //TODO
+13) pfs::compose_on_second //TODO
 - Other
-11) pfs::fork
-12) pfs::loop //TODO
-13) pfs::overload //TODO
-14) pfs::priority //TODO
-15) pfs::greedy_priority //TODO
-16) pfs::identity
+14) pfs::fork
+15) pfs::loop //TODO
+16) pfs::overload //TODO
+17) pfs::priority //TODO
+18) pfs::greedy_priority //TODO
+19) pfs::identity
 - Comparison
-17) pfs::less
-18) pfs::greater
-19) pfs::equal
-20) pfs::not_equal
-21) pfs::less_equal
-22) pfs::greater_equal
+20) pfs::less
+21) pfs::greater
+22) pfs::equal
+23) pfs::not_equal
+24) pfs::less_equal
+25) pfs::greater_equal
 
 ### Modifiers
-23) pfs::bind
-24) pfs::bind_front
-25) pfs::bind_back
-26) pfs::reverse //TODO
-27) pfs::invert //TODO
-28) pfs::project //TODO
-29) pfs::project_all //TODO
+26) pfs::bind
+27) pfs::bind_front
+28) pfs::bind_back
+29) pfs::reverse //TODO
+30) pfs::invert //TODO
+31) pfs::project //TODO
+32) pfs::project_all //TODO
 
 ### Executors
-30) pfs::invoke //TODO
-31) pfs::invoke_n //TODO
+33) pfs::invoke //TODO
+34) pfs::invoke_n //TODO
 
 ## Description
 ### 1) pfs::all
@@ -187,7 +190,24 @@ Identical to `pfs::piecewise_any`, substituting `operator&&` with `operator||`.
 ### 7) pfs::piecewise_none
 Identical to `pfs::piecewise_any`, except the result is negated.
 
-### 8) pfs::compose
+### 8) pfs::cartesian_all
+Identical to `pfs::all`, except that the argument application and element operations are performed as a cartesian product, that is, the result of evaluation of the expression:
+
+*Let `n` be the element count, and `m` be the argument count, and `e_i` be the ith element in the combinator, and `a_i` be the nth invocation argument passed, and `op` be an invocation or comparison operation*
+```
+op(e_1, a_1) && op(e_2, a_1) && ... && op(e_n, a_1) &&
+op(e_1, a_2) && op(e_2, a_2) && ... && op(e_n, a_2) &&
+...
+op(e_1, a_n) && op(e_n2, a_n) && ... && op(e_n, a_m) &&
+```
+
+### 9) pfs::cartesian_any
+Identical to `pfs::cartesian_any`, substituting `operator&&` with `operator||`. 
+
+### 10) pfs::cartesian_none
+Identical to `pfs::cartesian_any`, except the result is negated.
+
+### 11) pfs::compose
 Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the composition of said elements, passing all arguments to the first invocation, that is, the result of evaluation of the chain expression:
 
 *Let `n` be the element count, and `e_i` be the ith element in the combinator, and `args` be the invocation arguments passed, and `op` be `std::invoke`*
@@ -196,7 +216,7 @@ op(e_n, op(e_n-1, …op(e_1, args…)))
 ```
 Elements are invoked in the order they are given, passing the result of each as the input to the next.
 
-### 9) pfs::compose_on_first 
+### 12) pfs::compose_on_first 
 Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the composition of said elements, passing each ith argument to each ith invocation alongside, that is, the result of evaluation of the chain expression:
 
 *Let `n` be the element count, and `e_i` be the nth element in the combinator, and `a_i` be the nth invocation argument passed*, and `op` be `std::invoke`*
@@ -207,7 +227,7 @@ Elements are invoked in the order they are given, passing the result of each as 
 The argument count must not be greater than (I.e  less than or equal to) the element count.
 If the argument count is less than the element count, no argument will be passed at that ith iteration.
 
-### 10) pfs::compose_on_second
+### 13) pfs::compose_on_second
 Identical to `pfs::compose_on_first`, except from the arguments being passed as the second argument in each invocation iteration, that is, the result of evaluation of the chain expression:
 
 *Let `n` be the element count, and `e_i` be the nth element in the combinator, and `a_i` be the nth invocation argument passed*, and `op` be `std::invoke`*
@@ -215,7 +235,7 @@ Identical to `pfs::compose_on_first`, except from the arguments being passed as 
 op(e_n, op(e_n-1, … op(e_1, a_1), a_n-1), a_n)
 ```
 
-### 11) pfs::fork
+### 14) pfs::fork
 Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns a tuple containing the result of each element invoked or compared with the arguments, for which the expression:
 
 *Let `e` be an element in the combinator, and `args` be the invocation arguments passed*
@@ -230,7 +250,7 @@ e == a_1 && e == a_2 && … && e == a_n
 ```
 is well-formed.
 
-### 12) pfs::loop
+### 15) pfs::loop
 Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the ith element invoked with the arguments, increments `i`, or resets `i` to 0 if it reaches the end of the sequence, that is,  the result of evaluation of the expression:
 
 *Let `e` be an element in the combinator, and `args` be the invocation arguments passed, and `i` be the internal counter, and n be the element count*
@@ -238,16 +258,16 @@ Produces a forwarding call wrapper combinator object with the given elements tha
 std::invoke(e_i, args…), I == n ? I = 0 : ++i;
 ```
 
-### 13) pfs::overload
+### 16) pfs::overload
 TODO
 
-### 14) pfs::priority
+### 17) pfs::priority
 TODO
 
-### 15) pfs::greedy_priority
+### 18) pfs::greedy_priority
 TODO
 
-### 16) pfs::identity
+### 19) pfs::identity
 Produces a forwarding call wrapper that returns the result of invoking or comparing each element with the arguments.
 The operations are performed on elements from left-to-right.
 If an element is both invocable and comparable with the arguments, that is, if both expressions:
@@ -264,49 +284,49 @@ e == a_1 && e == a_2 && … && e == a_n
 ```
 are well-formed, the invocation operation is chosen over the comparison operation.
 
-### 17) pfs::less
+### 20) pfs::less
 TODO
 
-### 18) pfs::greater
+### 21) pfs::greater
 TODO
 
-### 19) pfs::equal
+### 22) pfs::equal
 TODO
 
-### 20) pfs::not_equal
+### 23) pfs::not_equal
 TODO
 
-### 21) pfs::less_equal
+### 24) pfs::less_equal
 TODO
 
-### 22) pfs::greater_equal
+### 25) pfs::greater_equal
 TODO
 
-### 22) pfs::bind
+### 26) pfs::bind
 TODO
 
-### 23) pfs::bind_front
+### 27) pfs::bind_front
 TODO
 
-### 24) pfs::bind_back
+### 28) pfs::bind_back
 TODO
 
-### 26) pfs::reverse
+### 29) pfs::reverse
 TODO
 
-### 27) pfs::invert
+### 30) pfs::invert
 TODO
 
-### 28) pfs::project
+### 31) pfs::project
 TODO
 
-### 29) pfs::project_all
+### 32) pfs::project_all
 TODO
 
-### 30) pfs::invoke
+### 33) pfs::invoke
 TODO
 
-### 31) pfs::invoke_n
+### 34) pfs::invoke_n
 TODO
 
 ## More
