@@ -10,7 +10,7 @@ C++ is becoming an increasingly composable language, with `std::views` for range
 
 While the C++ standard library has some primitives (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`) which work for their use case, that use case is severely limited, and the language is desperately needing a generalized, homogeneous, non-ad-hoc solution.
 
-With the adoption of P3312 denoting overloaded functions and function templates to deduce to a overloaded callable objects able passed as callable objects, the need for combinators increases further.
+With the adoption of P3312 denoting overloaded functions and function templates to deduce to a overloaded callable objects able to be passed as callable objects, the need for combinators increases further.
 
 ### Why use combinators:
 - Reduces boilerplate
