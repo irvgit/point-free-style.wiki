@@ -58,7 +58,7 @@ std::ranges::adjacent_find(range, [] (auto&&... ab) {
 std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or pfs::any | value | other_value);
 ```
 
-**note: for the remaining examples, non-profficient approaches will not be shown**
+*Note: For the remaining examples, non-profficient approaches will not be shown*
 
 
 ### Example 3:
@@ -166,7 +166,7 @@ Identical to `pfs::all`, substituting `operator&&` with `operator||`.
 Identical to `pfs::any`, except the result is negated.
 
 ### 4) pfs::negate
-Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the negated result of invoking or comparing the element with the arguments, by applying operator!, that is, the result of evaluation of the chain expression:
+Produces a forwarding call wrapper combinator object with the given elements that, when invoked, returns the negated result of invoking or comparing the element with the arguments, by applying `operator!`, that is, the result of evaluation of the chain expression:
 
 *Let `e` be the element in the combinator, and `args` be the invocation arguments passed, and `op` be an invocation or comparison operation*
 ```
@@ -321,3 +321,52 @@ All facilities (combinators, modifiers, and executors):
 ## More
 Combinators do not deprecate existing functional features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
 
+A combinator may be created via it's adaptor object either via `operator()` or `operator|`
+```cpp
+pfs::all(e_1, e_2, ... e_n)
+```
+```cpp
+pfs::all | e_1
+```
+___
+A combinator may be appended a new element via `operator|`.
+```cpp
+pfs::all | e_1 | e_2 | ... e_n
+```
+___
+A combinator may be merged with another via `operator|`
+```cpp
+auto combinator1 = pfs::all | e_1;
+auto combinator2 = pfs::all | e_2;
+auto combinator3 = combinator1 | combinator2; // equivalent to pfs::all(e_1, e_2)
+```
+*Each operand may be of a different combinator template, of which if so, will be merged in to the first template, that is, the type template of the left operand*.
+___
+Logic combinators may be conjunct or disjunct with others, as well as invocable/comparables, via `operator&&` and `operator||`
+```cpp
+pfs::all | e_1 | e_2 and pfs::any | e_3 | e_4
+```
+*the above is equivalent to*:
+```cpp
+pfs::all((pfs::all(e_1, e_2), pfs::any(e_3, e_4))
+```
+*however being left-to-right readable without nested function calls*.
+
+*The above is also equivalent to:*
+```cpp
+__closure_type {
+    return
+        (__invoke_or_compare(e1, args...) && __invoke_or_compare(e2, args...) && __invoke_or_compare(e3, args...)) &&
+        (__invoke_or_compare(e4, args...) || __invoke_or_compare(e5, args...) || __invoke_or_compare(e6, args...));
+}
+```
+___
+Modifiers may be applied to a combinator via `operator|`
+```cpp
+pfs::all | e_1 | e_2 | pfs::bind(args...);
+```
+___
+Modifiers themselves may be chained before being applied, via `operator|` to produce another modifier.
+```cpp
+pfs::bind_front(args...) | pfs::bind_back(args...);
+```
