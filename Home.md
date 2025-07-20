@@ -384,7 +384,7 @@ __closure_type {
 }
 ```
 ___
-Modifiers may be applied to a combinator via `operator|`
+Modifiers may be applied to a combinator via `operator|=`
 ```cpp
 pfs::all | e_1 | e_2 | pfs::bind(args...);
 ```
@@ -392,4 +392,8 @@ ___
 Modifiers themselves may be chained before being applied, via `operator|` to produce another modifier.
 ```cpp
 pfs::bind_front(args...) | pfs::bind_back(args...);
+```
+*example of applying a sequence of modifiers to a combinator:*
+```cpp
+pfs::any | is_even | 5 |= pfs::repeat<n> | pfs::reverse;
 ```
