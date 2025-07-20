@@ -19,8 +19,8 @@ With the adoption of P3312 denoting overloaded functions and function templates 
 - Robust, complete abstractions (constrained, noexcept qualification carries over)
 - Code is more consistent, and conventionalized
 
-## 1.2 Examples
-### Example 1:
+### 1.2 Examples
+#### Example 1:
 Closures are inelegant.
 - Problem:
 ```cpp
@@ -31,7 +31,7 @@ std::ranges::find(range, [](auto&& a) { return is_even(a) || a == 5; });
 std::ranges::find(range, pfs::any | is_even | 5);
 ```
 
-### Example 2:
+#### Example 2:
 Logic can be dramatically simplified.
 
 - Problem v1: (A non-proficient C++ programmer may write)
@@ -61,8 +61,8 @@ std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or 
 *Note: For the remaining examples, non-profficient approaches will not be shown*
 
 
-### Example 3:
-Code is simplified.
+#### Example 3:
+Syntax is more homogeneous.
 - Problem:
 ```cpp
 std::ranges::sort(range, [](auto&&... ab) {
@@ -74,7 +74,7 @@ std::ranges::sort(range, [](auto&&... ab) {
 std::ranges::sort(pfs::priority | is_divisble_by_3 | is_over_100 | is_divisible_by_3 | pfs::less);
 ```
 
-### Example 4:
+#### Example 4:
 Projections are made more versatile.
 - Problem:
 ```cpp
@@ -337,10 +337,13 @@ All facilities (combinators, modifiers, and executors):
 - Are designed to behave semantically identical to their underlying elements.
 - Store their elements by value, however If an element is of type std::reference_wrapper<T>, the stored argument is passed by reference into the invoked function object.
 - Are semiregular, structural, and aggregate, though must only be constructed through their adaptors.
+- Are regular, that is, if all of their elements are regular.
 - Are tuple-like; implement the tuple protocol, therefore are structured bindable.
 ___
 Combinators do not deprecate existing like-wise features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
 ___
+A combinator is a forwarding call wrapper `FunctionObject`, which stores a series of elements that are either `callables` or `comparables`.
+
 A combinator may be created via its adaptor object either via `operator()` or `operator|`
 ```cpp
 pfs::all(e_1, e_2, ... e_n)
