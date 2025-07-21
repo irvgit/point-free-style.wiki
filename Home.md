@@ -49,28 +49,24 @@ std::ranges::adjacent_find(range,
 ```
 - Problem v2: (A proficient C++ programmer may simplify to)
 ```cpp
-std::ranges::adjacent_find(range, [] (auto... ab) {
-	return (... || ((is_over_100(ab) && is_divisible_by_3(ab)) || (ab == value || ab == other_value)));
-};
+std::ranges::adjacent_find(range, [] (auto... ab) { return (... || ((is_over_100(ab) && is_divisible_by_3(ab)) || (ab == value || ab == other_value))); };
 ```
 - Solution: (any programmer may write)
 ```cpp
-std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or pfs::any | value | other_value);
+std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or pfs::any | value | other_value |= pfs::cartesian_any);
 ```
 
 #### Example 3:
 Syntax is more homogeneous, and code is simplified.
 - Problem:
 ```cpp
-std::ranges::sort(range, [](auto... ab) {
-	return (... < (is_divisble_by_3(ab) ? 0 : is_even(ab) ? 1 : is_over_100(ab) ? 2 : 3));
-});
+std::ranges::sort(range, [](auto... ab) { return (... < (is_divisble_by_3(ab) ? 0 : is_even(ab) ? 1 : is_over_100(ab) ? 2 : 3)); });
 ```
 - Solution:
 ```cpp
 std::ranges::sort(pfs::priority | is_divisble_by_3 | is_over_100 | is_divisible_by_3 |= pfs::less);
 ```
-By reducing this code down to a chain of expressions with the logic externalized, there is less to dissect.
+By reducing this code down to a chain of expressions with the logic externalized, there is less syntax and logic to dissect.
 
 #### Example 4:
 Projections are made more versatile.
@@ -395,3 +391,9 @@ pfs::bind_front(args...) | pfs::bind_back(args...);
 ```cpp
 pfs::any | is_even | 5 |= pfs::repeat<n> | pfs::reverse;
 ```
+___
+An adapter may be applied to a combinator via `operator|=`
+```cpp
+pfs::all | e_1 | e_2 |= pfs::cartesian_all;
+```
+in which case, the adapter will be invoked with the combinator.
