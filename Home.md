@@ -10,11 +10,11 @@ C++ is becoming an increasingly composable language, with `std::views` for range
 
 While the C++ standard library has some primitives (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`) which work for their use case, that use case is severely limited, and the language is desperately needing a generalized, homogeneous, non-ad-hoc solution.
 
-With the adoption of P3312 denoting overloaded functions and function templates to deduce to a overloaded callable objects able to be passed as callable objects, the need for combinators increases further.
+With the adoption of P3312 denoting overloaded functions and function templates to deduce to a overloaded callable objects able to be passed as callable objects, combinators become a must.
 
-### Why use combinators:
+### Why use combinators
 - Reduces boilerplate
-- More elegant, expressive, and reusable code
+- More elegant, expressive, simple and reusable code
 - Avoids clutter of closures
 - Robust, complete abstractions (constrained, noexcept qualification carries over)
 - Code is more consistent, and conventionalized
@@ -24,7 +24,7 @@ With the adoption of P3312 denoting overloaded functions and function templates 
 Closures are inelegant.
 - Problem:
 ```cpp
-std::ranges::find(range, [](auto&& a) { return is_even(a) || a == 5; });
+std::ranges::find(range, [](auto a) { return is_even(a) || a == 5; });
 ```
 - Solution:
 ```cpp
@@ -32,13 +32,13 @@ std::ranges::find(range, pfs::any | is_even | 5);
 ```
 
 #### Example 2:
-Logic can be dramatically simplified.
+Code is more consistent, and conventionalized.
 
 - Problem v1: (A non-proficient C++ programmer may write)
 ```cpp
 std::ranges::adjacent_find(range,
-    [] (auto&& a, auto&& b) {
-        auto impl = [] (auto&& c) {
+    [] (auto a, auto b) {
+        auto impl = [] (auto c) {
             return
                 (is_over_100(c) && is_divisible_by_3(c)) ||
                 c == value || c == other_value;
@@ -49,7 +49,7 @@ std::ranges::adjacent_find(range,
 ```
 - Problem v2: (A proficient C++ programmer may simplify to)
 ```cpp
-std::ranges::adjacent_find(range, [] (auto&&... ab) {
+std::ranges::adjacent_find(range, [] (auto... ab) {
 	return (... || ((is_over_100(ab) && is_divisible_by_3(ab)) || (ab == value || ab == other_value)));
 };
 ```
@@ -58,14 +58,11 @@ std::ranges::adjacent_find(range, [] (auto&&... ab) {
 std::ranges::adjacent_find(range, pfs::all | is_over_100 | is_divisible_by_3 or pfs::any | value | other_value);
 ```
 
-*Note: For the remaining examples, non-profficient approaches will not be shown*
-
-
 #### Example 3:
-Syntax is more homogeneous.
+Syntax is more homogeneous, and code is simplified.
 - Problem:
 ```cpp
-std::ranges::sort(range, [](auto&&... ab) {
+std::ranges::sort(range, [](auto... ab) {
 	return (... < (is_divisble_by_3(ab) ? 0 : is_even(ab) ? 1 : is_over_100(ab) ? 2 : 3));
 });
 ```
@@ -73,6 +70,7 @@ std::ranges::sort(range, [](auto&&... ab) {
 ```cpp
 std::ranges::sort(pfs::priority | is_divisble_by_3 | is_over_100 | is_divisible_by_3 | pfs::less);
 ```
+By reducing this code down to a simple `e1 | e2 ... en`, there is less to dissect.
 
 #### Example 4:
 Projections are made more versatile.
@@ -80,8 +78,8 @@ Projections are made more versatile.
 ```cpp
 std::ranges::find_if(
 	range,
-	[](auto&& first_char) { return  first_char == ‘a’ || first_char == ‘b’; },
-	[](auto&& usr) { return usr.get_info().name.front(); }
+	[](auto first_char) { return  first_char == ‘a’ || first_char == ‘b’; },
+	[](auto usr) { return usr.get_info().name.front(); }
 );
 ```
 - Solution:
