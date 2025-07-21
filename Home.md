@@ -89,6 +89,30 @@ std::ranges::find_if(
 
 ## Design
 ### Overview
+#### Named Requirements
+##### 1) Callable
+A `callable` is a `CallableObject`, which is invocable via `operator()` with a given set of arguments.
+
+##### 2) Comparable
+A `Comparable` is `ComparableObject`, which can be compared to a given value via `operator==`.
+
+The comparison is not required to be `equality preserving`.
+
+##### 3) Combinator
+A `combinator` is a forwarding call wrapper `FunctionObject`, which stores a series of elements that are either `callables` or `comparables`.
+
+A `combinator` may store any permutation of such elements, or may optionally limit this to accepting only one of such categories.
+
+##### 4) Adaptor
+An adaptor is a `FunctionObject`, of which when invoked with the given arguments, produces a `combinator` with said arguments as its elements.
+
+##### 5) Modifier
+A `modifier` is a `FunctionObject`, of which (identically to `std::ranges::views`) when invoked with a combinator and potentially a given set of arguments, produces a new combinator, or when invoked without a combinator and potentially a given set of arguments, produces a `modifier_closure`.
+
+##### 5) Modifier Closure
+A `modifier closure` is a `FunctionObject`, of which (identically to std::ranges:views) when invoked with a combinator, produces a new combinator.
+ 
+
 #### Combinators
 - Logic
 1) pfs::all
@@ -119,19 +143,31 @@ std::ranges::find_if(
 23) pfs::not_equal
 24) pfs::less_equal
 25) pfs::greater_equal
+26) pfs::piecewise_less
+27) pfs::piecewise_greater
+28) pfs::piecewise_equal
+29) pfs::piecewise_not_equal
+30) pfs::piecewise_less_equal
+31) pfs::piecewise_greater_equal
+32) pfs::cartesian_less
+33) pfs::cartesian_greater
+34) pfs::cartesian_equal
+35) pfs::cartesian_not_equal
+36) pfs::cartesian_less_equal
+37) pfs::cartesian_greater_equal
 
 ### Modifiers
-26) pfs::bind
-27) pfs::bind_front
-28) pfs::bind_back
-29) pfs::reverse //TODO
-30) pfs::invert //TODO
-31) pfs::project //TODO
-32) pfs::project_all //TODO
+38) pfs::bind
+39) pfs::bind_front
+40) pfs::bind_back
+41) pfs::reverse //TODO
+42) pfs::invert //TODO
+43) pfs::project //TODO
+44) pfs::project_all //TODO
 
 ### Executors
-33) pfs::invoke //TODO
-34) pfs::invoke_n //TODO
+45) pfs::invoke //TODO
+46) pfs::invoke_n //TODO
 
 ## Description
 ### 1) pfs::all
@@ -336,7 +372,6 @@ All facilities (combinators, modifiers, and executors):
 ___
 Combinators do not deprecate existing like-wise features (`std::not_fn`, `std::bind`, `std::bind_front`, and `std::bind_back`), but rather, work complementary with them.
 ___
-A combinator is a forwarding call wrapper `FunctionObject`, which stores a series of elements that are either `callables` or `comparables`.
 
 A combinator may be created via its adaptor object either via `operator()` or `operator|`
 ```cpp
@@ -392,8 +427,13 @@ pfs::bind_front(args...) | pfs::bind_back(args...);
 pfs::any | is_even | 5 |= pfs::repeat<n> | pfs::reverse;
 ```
 ___
-An adapter may be applied to a combinator via `operator|=`
+An adapter may be used as a modifier, applied to a combinator via `operator|=`
 ```cpp
 pfs::all | e_1 | e_2 |= pfs::cartesian_all;
 ```
 in which case, the adapter will be invoked with the combinator.
+___
+Modifiers and adapters used as modifiers may be seamlessly chained.
+```cpp
+pfs::all | e_1 | e_2 |= pfs::cartesian_all | pfs::bind_back(args...);
+```
