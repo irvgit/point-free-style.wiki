@@ -41,9 +41,9 @@ std::ranges::adjacent_find(range,
         auto impl = [] (auto c) {
             return
                 (is_over_100(c) && is_divisible_by_3(c)) ||
-                c == value || c == other_value;
+                (c == value || c == other_value);
         };
-        return impl(a) || impl(b)
+        return impl(a) || impl(b);
     };
 );
 ```
