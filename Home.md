@@ -64,7 +64,7 @@ std::ranges::sort(range, [](auto... ab) { return (... < (is_divisble_by_3(ab) ? 
 ```
 - Solution:
 ```cpp
-std::ranges::sort(pfs::priority | is_divisble_by_3 | is_over_100 | is_divisible_by_3 |= pfs::less);
+std::ranges::sort(pfs::priority | is_divisble_by_3 | is_over_100 | is_divisible_by_3 |= pfs::to_less);
 ```
 By reducing this code down to a chain of expressions with the logic externalized, there is less syntax and logic to dissect.
 
