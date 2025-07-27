@@ -366,6 +366,7 @@ All facilities (combinators, modifiers, and executors):
 - Preserve value categories, that is, all arguments are forwarded, and all elements are forwarded like the enclosing abstraction object.
 - Are designed to behave semantically identical to their underlying elements.
 - Store their elements by value, however If an element is of type std::reference_wrapper<T>, the stored argument is passed by reference into the invoked function object.
+- Have empty base class optimization on their elements.
 - Are semiregular, structural, and aggregate, though must only be constructed through their adaptors.
 - Are regular, that is, if all of their elements are regular.
 - Are tuple-like; implement the tuple protocol, therefore are structured bindable.
