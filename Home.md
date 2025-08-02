@@ -110,7 +110,7 @@ An adaptor is a `FunctionObject`, of which when invoked with the given arguments
 A `modifier` is a `FunctionObject`, of which (identically to `std::ranges::views`) when invoked with a combinator and potentially a given set of arguments, produces a new combinator, or when invoked without a combinator and potentially a given set of arguments, produces a `modifier_closure`.
 
 ##### 5) Modifier Closure
-A `modifier closure` is a `FunctionObject`, of which (identically to std::ranges:views) when invoked with a combinator, produces a new combinator.
+A `modifier closure` is a `FunctionObject`, of which (identically to `std::ranges:views`) when invoked with a combinator, produces a new combinator.
  
 
 #### Combinators
